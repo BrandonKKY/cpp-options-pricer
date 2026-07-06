@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure (CMake)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build (Release)
+        run: cmake --build build --config Release
+
+      - name: Run convergence test (correctness gate)
+        # convergence_test exits non-zero if any of the 47 checks fail,
+        # which fails this step and turns the job red.
+        shell: bash
+        run: |
+          if [ -f build/Release/convergence_test.exe ]; then
+            ./build/Release/convergence_test.exe
+          else
+            ./build/convergence_test.exe
+          fi

@@ -1,0 +1,17 @@
+# Build artifacts
+build/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# IDE
+.vs/
+*.vcxproj.user
+
+# Claude Code / editor scratch state — never part of the shipped project
+.claude/
+*.claude-scratchpad/
+.scratchpad/
